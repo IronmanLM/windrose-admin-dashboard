@@ -1,0 +1,13 @@
+services:
+  windrose-dashboard:
+    build: .
+    container_name: windrose-dashboard
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      # Example live mounts:
+      # - /path/to/server-files:/windrose-live:ro
+      # - /path/to/server-files/windrose_plus_data/rcon:/windrose-rcon

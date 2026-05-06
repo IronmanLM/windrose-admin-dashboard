@@ -1,0 +1,29 @@
+[
+  {
+    "playerId": "player-001",
+    "displayName": "Aelin",
+    "level": 24,
+    "online": true,
+    "zone": "Crimson Ridge",
+    "coordinates": { "x": 1542.0, "y": -320.5, "z": 88.0 },
+    "lastSeenAt": "2026-05-04T10:15:00Z"
+  },
+  {
+    "playerId": "player-002",
+    "displayName": "Brann",
+    "level": 19,
+    "online": true,
+    "zone": "Iron Hollow",
+    "coordinates": { "x": 842.4, "y": 112.2, "z": 45.0 },
+    "lastSeenAt": "2026-05-04T10:14:10Z"
+  },
+  {
+    "playerId": "player-003",
+    "displayName": "Cira",
+    "level": 31,
+    "online": false,
+    "zone": "Sunken Gate",
+    "coordinates": { "x": -212.0, "y": 991.1, "z": 12.0 },
+    "lastSeenAt": "2026-05-03T23:42:00Z"
+  }
+]

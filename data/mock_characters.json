@@ -1,0 +1,44 @@
+{
+  "player-001": {
+    "playerId": "player-001",
+    "displayName": "Aelin",
+    "clanRole": "Officer",
+    "stats": {
+      "health": 220,
+      "stamina": 145,
+      "mana": 110,
+      "strength": 18,
+      "agility": 12,
+      "intelligence": 14
+    },
+    "coordinates": { "x": 1542.0, "y": -320.5, "z": 88.0 }
+  },
+  "player-002": {
+    "playerId": "player-002",
+    "displayName": "Brann",
+    "clanRole": "Member",
+    "stats": {
+      "health": 180,
+      "stamina": 130,
+      "mana": 60,
+      "strength": 14,
+      "agility": 16,
+      "intelligence": 9
+    },
+    "coordinates": { "x": 842.4, "y": 112.2, "z": 45.0 }
+  },
+  "player-003": {
+    "playerId": "player-003",
+    "displayName": "Cira",
+    "clanRole": "Leader",
+    "stats": {
+      "health": 260,
+      "stamina": 120,
+      "mana": 180,
+      "strength": 10,
+      "agility": 11,
+      "intelligence": 24
+    },
+    "coordinates": { "x": -212.0, "y": 991.1, "z": 12.0 }
+  }
+}

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Windrose Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copyblock">
+          <p class="eyebrow">Fleet Command • Expedition Deck</p>
+          <h1>La Table du Capitaine</h1>
+          <p class="hero-copy">
+            Un poste de commandement inspire des cartes marines, des registres de bord et des
+            decisions rapides pour piloter ton serveur Windrose.
+          </p>
+        </div>
+
+        <div class="hero-compass">
+          <div class="compass-ring"></div>
+          <div class="compass-ring inner"></div>
+          <div class="compass-star"></div>
+          <span class="compass-label north">N</span>
+          <span class="compass-label east">E</span>
+          <span class="compass-label south">S</span>
+          <span class="compass-label west">W</span>
+        </div>
+      </header>
+
+      <section class="overview-strip">
+        <article class="stat-card">
+          <span class="stat-label">Equipage connu</span>
+          <strong id="member-count" class="stat-value">0</strong>
+          <span class="stat-note">registre des membres</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Marins en mer</span>
+          <strong id="online-count" class="stat-value">0</strong>
+          <span class="stat-note">actifs sur le serveur</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Zone suivie</span>
+          <strong id="selected-zone" class="stat-value stat-value-small">Aucune</strong>
+          <span class="stat-note">position du membre selectionne</span>
+        </article>
+      </section>
+
+      <nav class="view-tabs" aria-label="Sections du dashboard">
+        <button class="view-tab is-active" data-view="command" type="button">Poste de commandement</button>
+        <button class="view-tab" data-view="objects" type="button">Cargaison</button>
+        <button class="view-tab" data-view="journal" type="button">Journal de bord</button>
+      </nav>
+
+      <main class="layout">
+        <section class="view-panel is-active" data-view-panel="command">
+          <div class="command-grid">
+            <section class="panel panel-roster">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Manifest</p>
+                  <h2>Equipage</h2>
+                </div>
+                <button id="refresh-members" type="button">Rafraichir</button>
+              </div>
+
+              <div class="toolbar">
+                <label class="toolbar-field">
+                  <span>Recherche</span>
+                  <input id="member-search" type="search" placeholder="Nom, zone, identifiant..." />
+                </label>
+                <div class="segmented-control" role="tablist" aria-label="Filtre equipage">
+                  <button class="segment is-active" data-filter="all" type="button">Tous</button>
+                  <button class="segment" data-filter="online" type="button">En ligne</button>
+                  <button class="segment" data-filter="offline" type="button">Hors ligne</button>
+                </div>
+              </div>
+
+              <div id="members" class="members"></div>
+            </section>
+
+            <section class="panel panel-character">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Captain's Ledger</p>
+                  <h2>Fiche de personnage</h2>
+                </div>
+                <span id="selected-player" class="panel-badge">Selectionnez un membre</span>
+              </div>
+
+              <section class="selection-brief">
+                <div>
+                  <span class="brief-label">Zone</span>
+                  <strong id="brief-zone">Aucune</strong>
+                </div>
+                <div>
+                  <span class="brief-label">Coordonnees</span>
+                  <strong id="brief-coordinates">X:- Y:- Z:-</strong>
+                </div>
+                <div>
+                  <span class="brief-label">Presence</span>
+                  <strong id="brief-status">Hors quart</strong>
+                </div>
+              </section>
+
+              <div id="stat-preview" class="stat-preview"></div>
+
+              <form id="character-form" class="form-grid">
+                <label>
+                  Vie
+                  <input type="number" name="health" min="0" />
+                </label>
+                <label>
+                  Endurance
+                  <input type="number" name="stamina" min="0" />
+                </label>
+                <label>
+                  Mana
+                  <input type="number" name="mana" min="0" />
+                </label>
+                <label>
+                  Force
+                  <input type="number" name="strength" min="0" />
+                </label>
+                <label>
+                  Agilite
+                  <input type="number" name="agility" min="0" />
+                </label>
+                <label>
+                  Intelligence
+                  <input type="number" name="intelligence" min="0" />
+                </label>
+                <button id="save-character" class="wide-action" type="submit">Mettre a jour la fiche</button>
+              </form>
+            </section>
+
+            <section class="panel panel-map">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Sea Chart</p>
+                  <h2>Live Map</h2>
+                </div>
+                <button id="refresh-map" type="button">Actualiser la carte</button>
+              </div>
+
+              <div class="map-toolbar">
+                <div class="map-legend">
+                  <button class="legend-item player is-active" data-map-layer="players" type="button">Joueurs</button>
+                  <button class="legend-item poi is-active" data-map-layer="pois" type="button">POI</button>
+                  <button class="legend-item node is-active" data-map-layer="nodes" type="button">Ressources</button>
+                  <button class="legend-item mob is-active" data-map-layer="mobs" type="button">Creatures</button>
+                  <button class="legend-item death is-active" data-map-layer="deathMarkers" type="button">Morts</button>
+                  <button class="legend-item death is-active" data-map-layer="drops" type="button">Drops</button>
+                </div>
+                <div class="map-refresh-controls">
+                  <label class="map-refresh-interval">
+                    <span>Caches</span>
+                    <select id="map-drop-age-filter">
+                      <option value="all" selected>Tous</option>
+                      <option value="60">60 min</option>
+                      <option value="30">30 min</option>
+                      <option value="10">10 min</option>
+                      <option value="5">5 min</option>
+                      <option value="3">3 min</option>
+                    </select>
+                  </label>
+                  <label class="map-refresh-toggle">
+                    <input id="map-auto-refresh-enabled" type="checkbox" />
+                    <span>Auto-refresh</span>
+                  </label>
+                  <label class="map-refresh-interval">
+                    <span>Toutes les</span>
+                    <input id="map-auto-refresh-interval" type="number" min="2" max="300" step="1" value="10" />
+                    <span>s</span>
+                  </label>
+                  <span id="map-auto-refresh-status" class="map-refresh-status">Off</span>
+                </div>
+                <div class="map-actions">
+                  <button id="zoom-out-map" type="button">-</button>
+                  <button id="zoom-reset-map" type="button">Reset</button>
+                  <button id="zoom-in-map" type="button">+</button>
+                  <button id="focus-selected-player" type="button">Centrer sur le joueur</button>
+                  <button id="mark-cache-recovered" type="button" disabled>Marquer cache recupere</button>
+                  <button id="clear-map-selection" type="button">Effacer la selection</button>
+                </div>
+              </div>
+
+              <div class="map-shell">
+                <svg id="livemap" class="livemap" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+              <div id="map-caption" class="map-caption">Carte en attente de donnees...</div>
+            </section>
+
+            <section class="panel panel-teleport">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Navigation Orders</p>
+                  <h2>Teleportation</h2>
+                </div>
+              </div>
+
+              <section class="route-preview">
+                <div class="route-grid">
+                  <span>Point de depart</span>
+                  <strong id="route-origin">Aucun membre selectionne</strong>
+                  <span>Cap courant</span>
+                  <strong id="route-bearing">En attente d'ordres</strong>
+                </div>
+                <button id="use-selected-coordinates" type="button">Reprendre la position actuelle</button>
+              </section>
+
+              <div class="subpanel">
+                <h3>Vers des coordonnees</h3>
+                <form id="teleport-coordinates-form" class="form-grid compact">
+                  <label>
+                    X
+                    <input type="number" step="any" name="x" />
+                  </label>
+                  <label>
+                    Y
+                    <input type="number" step="any" name="y" />
+                  </label>
+                  <label>
+                    Z
+                    <input type="number" step="any" name="z" />
+                  </label>
+                  <button class="wide-action" type="submit">Tracer la route</button>
+                </form>
+              </div>
+
+              <div class="subpanel">
+                <h3>Vers un autre joueur</h3>
+                <form id="teleport-player-form" class="form-grid compact single-row">
+                  <label>
+                    Joueur cible
+                    <input type="text" name="targetPlayerId" placeholder="player-002" />
+                  </label>
+                  <button type="submit">Rejoindre ce joueur</button>
+                </form>
+                <div id="teleport-targets" class="quick-targets"></div>
+              </div>
+
+              <div class="subpanel">
+                <div class="subpanel-head">
+                  <h3>Carnet d'adresses</h3>
+                  <button id="save-current-location" type="button">Sauver la position courante</button>
+                </div>
+                <form id="location-form" class="form-grid compact single-row location-form">
+                  <label>
+                    Nom du repere
+                    <input type="text" name="name" placeholder="Avant-poste, Epave, Mine..." />
+                  </label>
+                  <label>
+                    Notes
+                    <input type="text" name="notes" placeholder="Optionnel" />
+                  </label>
+                  <button type="submit">Ajouter au carnet</button>
+                </form>
+                <div id="saved-locations" class="saved-locations"></div>
+              </div>
+
+              <p id="teleport-result" class="callout"></p>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-view-panel="objects">
+          <section class="panel panel-objects">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Quartermaster Ledger</p>
+                <h2>Catalogue d'objets</h2>
+              </div>
+              <button id="refresh-items" type="button">Actualiser</button>
+            </div>
+
+            <div class="toolbar toolbar-items">
+              <label class="toolbar-field">
+                <span>Recherche objet</span>
+                <input id="item-search" type="search" placeholder="nom runtime, ressource, weapon..." />
+              </label>
+              <label class="toolbar-field toolbar-field-compact">
+                <span>Categorie</span>
+                <select id="item-category"></select>
+              </label>
+            </div>
+
+            <section class="object-summary" id="item-summary"></section>
+            <div class="object-layout">
+              <div id="item-list" class="item-list"></div>
+              <aside id="item-detail" class="item-detail">
+                <p>Selectionne un objet pour voir son chemin runtime.</p>
+              </aside>
+            </div>
+          </section>
+        </section>
+
+        <section class="view-panel" data-view-panel="journal">
+          <section class="panel panel-logs">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Captain's Journal</p>
+                <h2>Journal de bord</h2>
+              </div>
+              <button id="refresh-logs" type="button">Actualiser</button>
+            </div>
+
+            <div class="toolbar toolbar-logs">
+              <label class="toolbar-field">
+                <span>Filtre journal</span>
+                <input id="log-search" type="search" placeholder="source, message, niveau..." />
+              </label>
+              <div class="segmented-control" role="tablist" aria-label="Filtre logs">
+                <button class="segment is-active" data-log-level="all" type="button">Tous</button>
+                <button class="segment" data-log-level="info" type="button">Info</button>
+                <button class="segment" data-log-level="warn" type="button">Warning</button>
+                <button class="segment" data-log-level="error" type="button">Error</button>
+              </div>
+            </div>
+
+            <pre id="logs" class="logs"></pre>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+{"timestamp":"2026-05-04T10:10:00Z","level":"INFO","source":"server","message":"Server ready and accepting players."}
+{"timestamp":"2026-05-04T10:12:13Z","level":"INFO","source":"player","message":"Aelin connected to the server."}
+{"timestamp":"2026-05-04T10:12:58Z","level":"INFO","source":"player","message":"Brann connected to the server."}
+{"timestamp":"2026-05-04T10:14:02Z","level":"WARN","source":"admin","message":"Teleport request queued for player-001."}
+{"timestamp":"2026-05-04T10:15:30Z","level":"INFO","source":"character","message":"Stats updated for player-002."}
